@@ -120,6 +120,9 @@ function defaultConfig() {
     channel: "",
     rewardId: "",
     rewardTitle: "",
+    daToken: "",
+    minAmount: 50,
+    daSocket: 0,
     volume: 40,
     hold: 7,
     excluded: []
@@ -147,6 +150,8 @@ function loadConfig() {
   if (q.get("channel")) state.config.channel = q.get("channel").trim();
   if (q.get("reward")) state.config.rewardTitle = q.get("reward").trim();
   if (q.get("reward_id")) state.config.rewardId = q.get("reward_id").trim();
+  if (q.get("da")) state.config.daToken = parseDaToken(q.get("da"));
+  if (q.get("min")) state.config.minAmount = Math.max(1, Number(q.get("min")) || 50);
   if (location.protocol !== "file:") {
     const redirect = pageRedirectUri();
     if (!state.config.redirectUri || state.config.redirectUri === "http://localhost") {
@@ -172,9 +177,12 @@ function saveLocal(config) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
 }
 
+function twitchReady(config = state.config) {
+  return Boolean(config.clientId && config.token && (config.rewardId || config.rewardTitle));
+}
+
 function configured() {
-  const c = state.config;
-  return Boolean(c.clientId && c.token && (c.rewardId || c.rewardTitle));
+  return Boolean(state.config.daToken) || twitchReady();
 }
 
 function availableRoster() {
@@ -544,7 +552,7 @@ function fillMeta(redeem) {
   const bits = [];
   if (redeem.user_name) bits.push(redeem.user_name);
   if (redeem.reward?.title) bits.push(redeem.reward.title);
-  if (redeem.reward?.cost) bits.push(`${redeem.reward.cost} баллов`);
+  if (redeem.reward?.cost) bits.push(`${redeem.reward.cost} ${redeem.reward.unit || "баллов"}`);
   $("meta").textContent = bits.join("  ·  ");
 }
 
@@ -722,6 +730,12 @@ function norm(value) {
   return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+function parseDaToken(value) {
+  const raw = String(value || "").trim();
+  const match = raw.match(/[?&]token=([^&#\s]+)/i);
+  return match ? decodeURIComponent(match[1]) : raw;
+}
+
 function extractToken(value) {
   const raw = value.trim();
   const match = raw.match(/access_token=([^&\s]+)/i);
@@ -754,6 +768,8 @@ function fillForm() {
   $("token").value = c.token || "";
   $("channel").value = c.channel || "";
   $("rewardTitle").value = c.rewardTitle || "";
+  $("daToken").value = c.daToken || "";
+  $("minAmount").value = c.minAmount ?? 50;
   $("volume").value = c.volume ?? 40;
   $("volume-val").textContent = String(c.volume ?? 40);
   $("hold").value = c.hold ?? 7;
@@ -802,6 +818,9 @@ function readForm() {
     channel: $("channel").value.trim().replace(/^#/, "").replace(/[^a-zA-Z0-9_]/g, ""),
     rewardTitle: $("rewardTitle").value.trim() || titleFromList,
     rewardId,
+    daToken: parseDaToken($("daToken").value),
+    minAmount: Math.max(1, Number($("minAmount").value) || 50),
+    daSocket: state.config.daSocket || 0,
     volume: Number($("volume").value),
     hold: Number($("hold").value),
     excluded
@@ -1005,18 +1024,110 @@ function onRedeem(event) {
   enqueue(event);
 }
 
+function closeDonations() {
+  (state.daSockets || []).forEach((socket) => {
+    try { socket.removeAllListeners(); } catch (err) { console.warn(err); }
+    try { socket.disconnect(); } catch (err) { console.warn(err); }
+  });
+  state.daSockets = [];
+}
+
+function rememberDonationSocket(number) {
+  if (state.config.daSocket === number) return;
+  state.config.daSocket = number;
+  saveLocal({ ...state.config, daSocket: number });
+  (state.daSockets || []).forEach((socket) => {
+    if (socket.io && String(socket.io.uri || "").includes(`socket${number}.`)) return;
+    try { socket.disconnect(); } catch (err) { console.warn(err); }
+  });
+  log(`Донаты приходят с сервера ${number}`);
+}
+
+function onDonation(data, socketNo) {
+  if (!data) return;
+  const type = Number(data.alert_type || 1);
+  if (type !== 1) return;
+  if (data.is_shown === 1 || data.is_shown === "1" || data.is_shown === true) return;
+  const id = data.id ? String(data.id) : "";
+  state.seenDonations = state.seenDonations || new Set();
+  if (id && state.seenDonations.has(id)) return;
+  if (id) state.seenDonations.add(id);
+  const amount = Number(data.amount_main ?? data.amount);
+  const min = Number(state.config.minAmount) || 50;
+  const name = data.username || "Аноним";
+  if (!Number.isFinite(amount) || amount + 0.001 < min) {
+    log(`Донат ${name}: ${amount} — меньше порога ${min}`);
+    return;
+  }
+  rememberDonationSocket(socketNo);
+  log(`Донат ${name}: ${amount}`);
+  enqueue({
+    user_name: name,
+    reward: {
+      title: "DonationAlerts",
+      cost: Number.isInteger(amount) ? amount : Math.round(amount),
+      unit: "₽"
+    }
+  });
+}
+
+function openDonationSocket(number, token) {
+  if (typeof io !== "function") {
+    status("Не загрузился клиент DonationAlerts. Проверь интернет у OBS.", "err");
+    return;
+  }
+  const socket = io(`wss://socket${number}.donationalerts.ru`, {
+    transports: ["websocket"],
+    reconnection: true,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 8000,
+    timeout: 8000
+  });
+  const announce = () => {
+    socket.emit("add-user", { token, type: "alert_widget", message_data: {} });
+  };
+  socket.on("connect", () => {
+    announce();
+    if (!state.daReady) {
+      state.daReady = true;
+      status(`DonationAlerts на связи. Донат от ${state.config.minAmount} ₽ запускает рулетку.`, "ok");
+      log("Сокет DonationAlerts открыт");
+    }
+  });
+  socket.on("donation", (payload) => onDonation(payload, number));
+  socket.on("connect_error", () => {
+    if (Number(state.config.daSocket) === number) log(`Сервер ${number} не ответил`);
+  });
+  state.daSockets.push(socket);
+}
+
+function connectDonations() {
+  const token = state.config.daToken;
+  if (!token) return;
+  closeDonations();
+  state.daReady = false;
+  state.seenDonations = new Set();
+  const known = Number(state.config.daSocket) || 0;
+  const numbers = known ? [known] : Array.from({ length: 12 }, (_, index) => index + 1);
+  status(known ? `Подключаюсь к DonationAlerts, сервер ${known}…` : "Ищу сервер DonationAlerts…", "info");
+  numbers.forEach((number) => openDonationSocket(number, token));
+}
+
 async function saveAndConnect() {
   const next = readForm();
-  if (!next.clientId || !next.token) {
-    status("Нужны Client ID и токен.", "err");
+  if (next.daToken !== state.config.daToken) next.daSocket = 0;
+  if (!next.daToken && !twitchReady(next)) {
+    status("Вставь токен DonationAlerts.", "err");
     return;
   }
-  if (!next.rewardId && !next.rewardTitle) {
-    status("Укажи название награды или выбери её из списка.", "err");
-    return;
-  }
+  $("daToken").value = next.daToken;
   $("token").value = next.token;
   saveLocal(next);
+  if (next.daToken) connectDonations();
+  if (!twitchReady(next)) {
+    if (next.daToken) return;
+  }
+  if (!next.clientId || !next.token) return;
   status("Проверяю токен…", "info");
   try {
     const info = await validateToken(next.token);
@@ -1084,12 +1195,22 @@ function bind() {
     $("volume-val").textContent = $("volume").value;
   });
   $("btnSave").addEventListener("click", saveAndConnect);
+  $("btnRescan").addEventListener("click", () => {
+    const next = readForm();
+    next.daSocket = 0;
+    if (!next.daToken) {
+      status("Сначала вставь токен DonationAlerts.", "err");
+      return;
+    }
+    saveLocal(next);
+    connectDonations();
+  });
   $("btnTest").addEventListener("click", () => {
     ensureAudio().then(testSpin);
   });
   $("btnHide").addEventListener("click", () => {
     if (!configured()) {
-      status("Сначала подключи Twitch, иначе панель сама откроется снова.", "err");
+      status("Сначала вставь токен DonationAlerts, иначе панель откроется снова.", "err");
       return;
     }
     hideSettings();
@@ -1135,15 +1256,15 @@ function boot() {
   if (configured() && !forceSetup) {
     state.settingsOpen = false;
     applyChrome();
-    connect(WS_URL, false);
-    log("Жду активацию баллов канала");
+    if (state.config.daToken) connectDonations();
+    if (twitchReady()) connect(WS_URL, false);
   } else {
     state.settingsOpen = true;
     applyChrome();
     const hint = justAuthorized
-      ? "Токен сохранён в этом источнике. Укажи название награды и нажми «Сохранить и подключить»."
-      : "Вставь Client ID и токен канала. Либо нажми «Авторизовать Twitch в этом окне».";
-    status(configured() ? "Настройки открыты поверх оверлея." : hint, "info");
+      ? "Токен Twitch сохранён. Для донатов всё равно нужен токен DonationAlerts."
+      : "Вставь секретный токен DonationAlerts. Twitch и двухфакторка не нужны.";
+    status(hint, "info");
   }
   window.apexTest = () => ensureAudio().then(testSpin);
   if (params.has("demo")) {

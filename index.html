@@ -82,32 +82,43 @@
       <div class="warn">Этот экран только для настройки. На трансляции его быть не должно — после подключения нажми «Скрыть».</div>
       <p class="obs-link">Ссылка для OBS: <code id="obs-url"></code></p>
       <h2>Рулетка Apex</h2>
-      <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — наградой за баллы канала.</p>
+      <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — донатом DonationAlerts.</p>
 
-      <label>Client ID
-        <input id="clientId" autocomplete="off" spellcheck="false" placeholder="из dev.twitch.tv">
+      <label>Токен DonationAlerts
+        <input id="daToken" type="password" autocomplete="off" spellcheck="false" placeholder="секретный токен или вся ссылка виджета">
       </label>
-      <label>Redirect URL
-        <input id="redirectUri" autocomplete="off" spellcheck="false" value="http://localhost">
+      <label>Минимальная сумма, в валюте DonationAlerts
+        <input id="minAmount" type="number" min="1" step="1" value="50">
       </label>
-      <a id="auth-link" href="#">Авторизовать Twitch в этом окне</a>
-      <label>Токен
-        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="access_token или весь адрес из строки браузера">
-      </label>
-      <label>Канал
-        <input id="channel" autocomplete="off" spellcheck="false" placeholder="пусто = канал, с которого выдан токен">
-      </label>
-      <label>Название награды
-        <input id="rewardTitle" autocomplete="off" spellcheck="false" placeholder="Рулетка Apex">
-      </label>
-      <div class="row">
-        <label class="grow">Награда из списка
-          <select id="rewardSelect">
-            <option value="">Сначала загрузи награды</option>
-          </select>
+      <button id="btnRescan" type="button">Искать сервер заново</button>
+
+      <details>
+        <summary>Баллы канала Twitch, если появятся</summary>
+        <label>Client ID
+          <input id="clientId" autocomplete="off" spellcheck="false" placeholder="из dev.twitch.tv">
         </label>
-        <button id="btnRewards" type="button">Загрузить</button>
-      </div>
+        <label>Redirect URL
+          <input id="redirectUri" autocomplete="off" spellcheck="false" value="http://localhost">
+        </label>
+        <a id="auth-link" href="#">Авторизовать Twitch в этом окне</a>
+        <label>Токен
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="access_token или весь адрес из строки браузера">
+        </label>
+        <label>Канал
+          <input id="channel" autocomplete="off" spellcheck="false" placeholder="пусто = канал, с которого выдан токен">
+        </label>
+        <label>Название награды
+          <input id="rewardTitle" autocomplete="off" spellcheck="false" placeholder="Apexa Roll">
+        </label>
+        <div class="row">
+          <label class="grow">Награда из списка
+            <select id="rewardSelect">
+              <option value="">Сначала загрузи награды</option>
+            </select>
+          </label>
+          <button id="btnRewards" type="button">Загрузить</button>
+        </div>
+      </details>
       <div class="split">
         <label>Громкость <span id="volume-val">40</span>%
           <input id="volume" type="range" min="0" max="100" value="40">
@@ -126,16 +137,14 @@
       <details open>
         <summary>Как подключить</summary>
         <ol class="help">
-          <li>Канал должен быть компаньоном или партнёром Twitch. Панель автора → Сообщество → Баллы канала → включи баллы и создай награду, например «Рулетка Apex».</li>
-          <li>На <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">dev.twitch.tv/console/apps</a> зарегистрируй приложение. В OAuth Redirect URL вставь адрес из поля Redirect URL на этой странице. Скопируй Client ID.</li>
-          <li>Вставь Client ID и нажми «Авторизовать Twitch в этом окне». Разреши доступ. Страница вернётся сюда и сохранит токен сама. Если авторизация открылась не в OBS, а токен нужно перенести, вставь сюда весь адрес из строки браузера.</li>
-          <li>Нажми «Сохранить и подключить», затем «Загрузить» и выбери награду. Без списка тоже работает: виджет сравнивает название награды.</li>
-          <li>OBS → Добавить источник → Браузер. Ширина 1920, высота 1080, галочка «Управлять аудио через OBS». Сними «Выключать источник, когда он не виден» и держи источник на рабочей сцене, иначе спин уйдёт в пустоту. Локальный файл: этот index.html. Настройки, сохранённые в обычном браузере, в OBS не подхватываются — жми «Взаимодействовать» и настраивай там. Либо добавь в адрес <b>?client_id=...&amp;token=...&amp;reward=Рулетка%20Apex</b>.</li>
-          <li>Проверка: правый клик по источнику → Взаимодействовать, клавиша <b>T</b> (или <b>Е</b> на русской раскладке). <b>F2</b> снова открывает настройки.</li>
+          <li>В DonationAlerts открой <a href="https://www.donationalerts.com/dashboard/general#token_value" target="_blank" rel="noopener">Основные настройки</a> и скопируй секретный токен. Либо в «Оповещениях» скопируй ссылку для OBS: в ней есть <b>token=</b>. Приложение Twitch и двухфакторка для этого не нужны.</li>
+          <li>Вставь токен или всю ссылку, оставь минимум 50 и нажми «Сохранить и подключить». Донат от этой суммы в валюте аккаунта DonationAlerts запускает рулетку. Имя донатера видно на экране.</li>
+          <li>OBS → источник «Браузер», адрес страницы выше, 1920×1080, «Управлять аудио через OBS». Сними «Выключать источник, когда он не виден». Настраивай через «Взаимодействовать»: обычный браузер и OBS не делят настройки.</li>
+          <li>Проверка: тестовое оповещение в DonationAlerts или клавиша <b>T</b> (на русской раскладке <b>Е</b>). <b>F2</b> снова открывает настройки. После обновления виджета нажми в источнике «Обновить кэш».</li>
         </ol>
       </details>
 
-      <p id="status" data-kind="info">Жду Client ID и токен.</p>
+      <p id="status" data-kind="info">Жду токен DonationAlerts.</p>
       <div id="log"></div>
 
       <div class="actions">
@@ -146,6 +155,7 @@
     </div>
   </aside>
 
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@2.4.0/dist/socket.io.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
