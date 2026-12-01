@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Roulette — баллы канала</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage" class="hidden">
+    <div id="align">
+      <div id="vignette"></div>
+      <div id="panel-shell">
+        <div id="panel" data-phase="class">
+          <div class="grid"></div>
+          <i class="frame tl"></i>
+          <i class="frame tr"></i>
+          <i class="frame bl"></i>
+          <i class="frame br"></i>
+          <div id="flash"></div>
+
+          <header id="top">
+            <div class="kicker">Баллы канала · Twitch</div>
+            <h1>РУЛЕТКА <em>APEX</em></h1>
+            <p id="phase-label">Определяем класс</p>
+            <p id="meta"></p>
+          </header>
+
+          <div id="steps">
+            <span id="step-class" class="on">Класс</span>
+            <b></b>
+            <span id="step-legend">Легенда</span>
+            <b></b>
+            <span id="step-result">Итог</span>
+          </div>
+
+          <div id="queue-badge"></div>
+
+          <div id="view">
+            <section id="class-phase" class="phase">
+              <div id="wheel-wrap">
+                <div id="pointer"></div>
+                <svg id="wheel" viewBox="0 0 640 640" aria-hidden="true"></svg>
+                <div id="hub"><span id="hub-label">Класс</span></div>
+              </div>
+            </section>
+
+            <section id="legend-phase" class="phase">
+              <div id="class-badge"></div>
+              <div id="legend-stage">
+                <div id="legend-window">
+                  <div id="legend-track"></div>
+                </div>
+                <div id="selector"></div>
+              </div>
+            </section>
+
+            <section id="result" class="phase">
+              <div id="burst"></div>
+              <div id="result-kicker">Играем за</div>
+              <div id="result-name"></div>
+              <div id="result-flavor"></div>
+              <div id="result-class"></div>
+              <div id="result-foot">
+                <img id="avatar" alt="" hidden>
+                <span id="result-by"></span>
+              </div>
+            </section>
+          </div>
+
+          <div id="bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="settings" class="hidden">
+    <div class="setup-card">
+      <div class="warn">Этот экран только для настройки. На трансляции его быть не должно — после подключения нажми «Скрыть».</div>
+      <p class="obs-link">Ссылка для OBS: <code id="obs-url"></code></p>
+      <h2>Рулетка Apex</h2>
+      <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — наградой за баллы канала.</p>
+
+      <label>Client ID
+        <input id="clientId" autocomplete="off" spellcheck="false" placeholder="из dev.twitch.tv">
+      </label>
+      <label>Redirect URL
+        <input id="redirectUri" autocomplete="off" spellcheck="false" value="http://localhost">
+      </label>
+      <a id="auth-link" href="#">Авторизовать Twitch в этом окне</a>
+      <label>Токен
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="access_token или весь адрес из строки браузера">
+      </label>
+      <label>Канал
+        <input id="channel" autocomplete="off" spellcheck="false" placeholder="пусто = канал, с которого выдан токен">
+      </label>
+      <label>Название награды
+        <input id="rewardTitle" autocomplete="off" spellcheck="false" placeholder="Рулетка Apex">
+      </label>
+      <div class="row">
+        <label class="grow">Награда из списка
+          <select id="rewardSelect">
+            <option value="">Сначала загрузи награды</option>
+          </select>
+        </label>
+        <button id="btnRewards" type="button">Загрузить</button>
+      </div>
+      <div class="split">
+        <label>Громкость <span id="volume-val">40</span>%
+          <input id="volume" type="range" min="0" max="100" value="40">
+        </label>
+        <label>Итог на экране, сек
+          <input id="hold" type="number" min="4" max="20" value="7">
+        </label>
+      </div>
+
+      <details>
+        <summary>Кто участвует в рулетке</summary>
+        <p class="hint">Сними галочку, чтобы убрать легенду. Класс без легенд не выпадает. Шанс класса одинаковый, внутри класса шанс легенды одинаковый.</p>
+        <div id="legend-toggles"></div>
+      </details>
+
+      <details open>
+        <summary>Как подключить</summary>
+        <ol class="help">
+          <li>Канал должен быть компаньоном или партнёром Twitch. Панель автора → Сообщество → Баллы канала → включи баллы и создай награду, например «Рулетка Apex».</li>
+          <li>На <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">dev.twitch.tv/console/apps</a> зарегистрируй приложение. В OAuth Redirect URL вставь адрес из поля Redirect URL на этой странице. Скопируй Client ID.</li>
+          <li>Вставь Client ID и нажми «Авторизовать Twitch в этом окне». Разреши доступ. Страница вернётся сюда и сохранит токен сама. Если авторизация открылась не в OBS, а токен нужно перенести, вставь сюда весь адрес из строки браузера.</li>
+          <li>Нажми «Сохранить и подключить», затем «Загрузить» и выбери награду. Без списка тоже работает: виджет сравнивает название награды.</li>
+          <li>OBS → Добавить источник → Браузер. Ширина 1920, высота 1080, галочка «Управлять аудио через OBS». Сними «Выключать источник, когда он не виден» и держи источник на рабочей сцене, иначе спин уйдёт в пустоту. Локальный файл: этот index.html. Настройки, сохранённые в обычном браузере, в OBS не подхватываются — жми «Взаимодействовать» и настраивай там. Либо добавь в адрес <b>?client_id=...&amp;token=...&amp;reward=Рулетка%20Apex</b>.</li>
+          <li>Проверка: правый клик по источнику → Взаимодействовать, клавиша <b>T</b> (или <b>Е</b> на русской раскладке). <b>F2</b> снова открывает настройки.</li>
+        </ol>
+      </details>
+
+      <p id="status" data-kind="info">Жду Client ID и токен.</p>
+      <div id="log"></div>
+
+      <div class="actions">
+        <button id="btnSave" type="button" class="primary">Сохранить и подключить</button>
+        <button id="btnTest" type="button">Тестовый спин</button>
+        <button id="btnHide" type="button">Скрыть</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
