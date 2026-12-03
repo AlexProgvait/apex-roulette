@@ -463,18 +463,35 @@ function spinWheel(winnerId, roster) {
   });
 }
 
+function pickLegend(legends, avoidIds) {
+  const blocked = new Set(avoidIds.filter(Boolean));
+  let pool = legends.filter((legend) => !blocked.has(legend.id));
+  if (!pool.length) pool = legends;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
 function makeStrip(legends, winnerId) {
+  const winner = legends.find((legend) => legend.id === winnerId) || legends[0];
   const strip = [];
-  while (strip.length < 34) {
-    const bag = [...legends];
-    for (let i = bag.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [bag[i], bag[j]] = [bag[j], bag[i]];
-    }
-    strip.push(...bag);
+  while (strip.length < 36) {
+    const previous = strip[strip.length - 1];
+    strip.push(pickLegend(legends, [previous && previous.id]));
   }
   const landing = strip.length - 4;
-  strip[landing] = legends.find((legend) => legend.id === winnerId) || legends[0];
+  strip[landing] = winner;
+  if (landing > 0 && strip[landing - 1].id === winner.id) {
+    const before = strip[landing - 2];
+    strip[landing - 1] = pickLegend(legends, [winner.id, before && before.id]);
+  }
+  if (strip[landing + 1] && strip[landing + 1].id === winner.id) {
+    const after = strip[landing + 2];
+    strip[landing + 1] = pickLegend(legends, [winner.id, after && after.id]);
+  }
+  for (let i = 1; i < strip.length; i++) {
+    if (i === landing || strip[i].id !== strip[i - 1].id) continue;
+    const next = strip[i + 1];
+    strip[i] = pickLegend(legends, [strip[i - 1].id, next && next.id, i - 1 === landing || i + 1 === landing ? winner.id : null]);
+  }
   return { strip, landing };
 }
 
