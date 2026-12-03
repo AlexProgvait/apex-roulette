@@ -451,12 +451,15 @@ function makeStrip(legends, winnerId) {
 }
 
 function cardHTML(legend, cls) {
+  const size = legend.name.length > 10 ? 15 : legend.name.length > 8 ? 17 : 22;
   return `<article class="legend-card" style="--c:${cls.color}">
-    <div class="stripes"></div>
-    <div class="mark">${legend.name.slice(0, 1)}</div>
-    <div class="card-en">${cls.en}</div>
-    <div class="card-name" style="font-size:${legend.name.length > 10 ? 15 : legend.name.length > 8 ? 17 : 22}px">${legend.name}</div>
-    <div class="card-title">${legend.title}</div>
+    <img class="card-art" src="legends/${legend.id}.png" alt="">
+    <div class="card-shade"></div>
+    <div class="card-copy">
+      <div class="card-en">${cls.en}</div>
+      <div class="card-name" style="font-size:${size}px">${legend.name}</div>
+      <div class="card-title">${legend.title}</div>
+    </div>
   </article>`;
 }
 
@@ -532,8 +535,11 @@ function burst(color) {
 }
 
 function renderResult(cls, legend, redeem) {
+  const art = $("result-art");
+  art.src = `legends/${legend.id}.png`;
+  art.alt = legend.name;
   $("result-name").textContent = legend.name;
-  $("result-name").style.fontSize = legend.name.length > 11 ? "72px" : "92px";
+  $("result-name").style.fontSize = legend.name.length > 11 ? "56px" : "72px";
   $("result-flavor").textContent = legend.flavor;
   $("result-class").textContent = `${cls.name} · ${cls.en}`;
   const by = redeem.user_name ? `Запустил ${redeem.user_name}` : "";
