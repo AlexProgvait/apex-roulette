@@ -253,7 +253,7 @@ h1 em {
   height: 520px;
 }
 
-#wheel { width: 520px; height: 520px; display: block; }
+#wheel { width: 520px; height: 520px; display: block; overflow: hidden; }
 
 #wheel text {
   font-family: "Exo 2", "Segoe UI", sans-serif;

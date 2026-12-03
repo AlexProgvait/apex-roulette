@@ -299,6 +299,7 @@ function buildWheel(roster) {
   const seg = 360 / n;
   const cx = 320;
   const cy = 320;
+  svg.setAttribute("overflow", "hidden");
   svg.replaceChildren();
 
   const rotor = document.createElementNS("http://www.w3.org/2000/svg", "g");
