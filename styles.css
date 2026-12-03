@@ -585,6 +585,7 @@ body.editing {
   background: #121722;
   border: 1px solid rgba(255, 206, 140, 0.35);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  container-type: inline-size;
 }
 
 .setup-card h2 {
@@ -649,12 +650,19 @@ input:focus, select:focus {
   align-items: flex-end;
 }
 
-.actions { align-items: stretch; }
+.actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 16px;
+}
 
 .actions button {
-  flex: 1 1 9.5rem;
-  min-width: 0;
-  white-space: normal;
+  width: 100%;
+  margin: 0;
+  min-height: 46px;
+  padding: 12px 16px;
+  white-space: nowrap;
   line-height: 1.2;
   text-align: center;
 }
@@ -678,24 +686,25 @@ button {
   white-space: normal;
 }
 
-@media (max-width: 640px) {
+@container (max-width: 560px) {
   .setup-card {
     width: calc(100% - 16px);
     margin: 8px auto 24px;
-    padding: 14px 12px 12px;
+    padding: 14px 12px 16px;
   }
 
   .setup-card h2 { font-size: 22px; }
 
-  .row, .split, .actions {
+  .row,
+  .split {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .actions button,
   .row button,
   .split button {
     width: 100%;
+    margin-top: 0;
   }
 
   .checks { grid-template-columns: 1fr; }
