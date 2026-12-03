@@ -84,7 +84,8 @@
   <aside id="settings" class="hidden">
     <div class="setup-card">
       <div class="warn">Этот экран только для настройки. На трансляции его быть не должно — после подключения нажми «Скрыть».</div>
-      <p class="obs-link">Ссылка для OBS: <code id="obs-url"></code></p>
+      <p class="obs-link">В OBS вставь только эту ссылку. На ней нет настроек, видна одна рулетка: <code id="obs-url"></code></p>
+      <p class="obs-link">Эту страницу оставь в обычном браузере для токена и теста: <code id="panel-url"></code></p>
       <h2>Рулетка Apex</h2>
       <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — донатом DonationAlerts.</p>
 
@@ -143,8 +144,9 @@
         <ol class="help">
           <li>В DonationAlerts открой <a href="https://www.donationalerts.com/dashboard/general#token_value" target="_blank" rel="noopener">Основные настройки</a> и скопируй секретный токен. Либо в «Оповещениях» скопируй ссылку для OBS: в ней есть <b>token=</b>. Приложение Twitch и двухфакторка для этого не нужны.</li>
           <li>Вставь токен или всю ссылку, оставь минимум 50 и нажми «Сохранить и подключить». Донат от этой суммы в валюте аккаунта DonationAlerts запускает рулетку. Имя донатера видно на экране.</li>
-          <li>OBS → источник «Браузер», адрес страницы выше, 1920×1080, «Управлять аудио через OBS». Сними «Выключать источник, когда он не виден». Настраивай через «Взаимодействовать»: обычный браузер и OBS не делят настройки.</li>
-          <li>Проверка: тестовое оповещение в DonationAlerts или клавиша <b>T</b> (на русской раскладке <b>Е</b>). <b>F2</b> снова открывает настройки. После обновления виджета нажми в источнике «Обновить кэш».</li>
+          <li>В OBS удали старый адрес и вставь ссылку «для OBS» выше. Ширина 1920, высота 1080, «Управлять аудио через OBS». На этой ссылке панель настроек не показывается.</li>
+          <li>Токен, введённый в браузере, в OBS сам не попадает. В OBS: правый клик по источнику → «Взаимодействовать» → <b>F2</b>, вставь тот же токен, «Сохранить и подключить», «Скрыть».</li>
+          <li>«Тест в этом окне» крутит рулетку в браузере. «Тест в OBS» крутит её на трансляции. Клавиша <b>T</b> тоже запускает спин в том окне, где она нажата.</li>
         </ol>
       </details>
 
@@ -153,13 +155,14 @@
 
       <div class="actions">
         <button id="btnSave" type="button" class="primary">Сохранить и подключить</button>
-        <button id="btnTest" type="button">Тестовый спин</button>
+        <button id="btnTest" type="button">Тест в этом окне</button>
+        <button id="btnRemote" type="button">Тест в OBS</button>
         <button id="btnHide" type="button">Скрыть</button>
       </div>
     </div>
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/socket.io-client@2.4.0/dist/socket.io.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

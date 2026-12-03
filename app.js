@@ -137,6 +137,79 @@ function pageRedirectUri() {
   return url.origin + url.pathname;
 }
 
+function isPanel() {
+  return params.has("panel") || params.has("setup");
+}
+
+function roomId() {
+  return (params.get("room") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32);
+}
+
+function ensureRoom() {
+  const current = roomId();
+  if (current) return current;
+  const fresh = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  params.set("room", fresh);
+  const url = new URL(location.href);
+  url.searchParams.set("room", fresh);
+  try { history.replaceState(null, "", `${url.pathname}${url.search}`); } catch (err) { console.warn(err); }
+  return fresh;
+}
+
+function topicFor(room) {
+  return `apexrl-${room}`;
+}
+
+function overlayUrl() {
+  const room = roomId();
+  const url = new URL(pageRedirectUri());
+  if (room) url.searchParams.set("room", room);
+  return url.toString();
+}
+
+function panelUrl() {
+  const url = new URL(overlayUrl());
+  url.searchParams.set("panel", "1");
+  return url.toString();
+}
+
+function listenForRemoteSpins() {
+  const room = roomId();
+  if (!room || isPanel()) return;
+  const source = new EventSource(`https://ntfy.sh/${topicFor(room)}/sse`);
+  source.onmessage = (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+    if (data.event !== "message" || !data.message) return;
+    let payload;
+    try { payload = JSON.parse(data.message); } catch { return; }
+    if (payload.type !== "spin") return;
+    enqueue({
+      user_name: payload.name || "Тест",
+      reward: { title: "Тест", cost: 0 }
+    });
+  };
+  source.onerror = () => log("Нет связи с кнопкой теста в браузере, повторю сам");
+}
+
+async function sendRemoteSpin() {
+  const room = ensureRoom();
+  fillForm();
+  status("Отправляю тест в OBS…", "info");
+  try {
+    const response = await fetch(`https://ntfy.sh/${topicFor(room)}`, {
+      method: "POST",
+      body: JSON.stringify({ type: "spin", name: "Тест из браузера" })
+    });
+    if (!response.ok) throw new Error("Сервис теста не ответил");
+    status("Тест отправлен. Рулетка должна появиться в OBS.", "ok");
+    log("Тест отправлен в OBS");
+  } catch (err) {
+    status("Не удалось отправить тест в OBS. Проверь интернет.", "err");
+    log(err.message || "Сбой отправки теста");
+  }
+}
+
 function loadConfig() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -816,7 +889,9 @@ function fillForm() {
   $("clientId").value = c.clientId || "";
   $("redirectUri").value = c.redirectUri || pageRedirectUri();
   const obs = $("obs-url");
-  if (obs) obs.textContent = location.protocol === "file:" ? "после публикации открой страницу по https-ссылке" : pageRedirectUri();
+  if (obs) obs.textContent = location.protocol === "file:" ? "после публикации открой страницу по https-ссылке" : overlayUrl();
+  const panel = $("panel-url");
+  if (panel) panel.textContent = location.protocol === "file:" ? location.href : panelUrl();
   $("token").value = c.token || "";
   $("channel").value = c.channel || "";
   $("rewardTitle").value = c.rewardTitle || "";
@@ -1260,6 +1335,7 @@ function bind() {
   $("btnTest").addEventListener("click", () => {
     ensureAudio().then(testSpin);
   });
+  $("btnRemote").addEventListener("click", sendRemoteSpin);
   $("btnHide").addEventListener("click", hideSettings);
   $("btnRewards").addEventListener("click", async () => {
     const next = readForm();
@@ -1298,15 +1374,17 @@ function boot() {
   fillForm();
   bind();
   fit();
-  const forceSetup = params.has("setup") || justAuthorized;
-  state.settingsOpen = forceSetup;
+  if (isPanel()) ensureRoom();
+  fillForm();
+  state.settingsOpen = isPanel();
   applyChrome();
   if (state.config.daToken) connectDonations();
   if (twitchReady()) connect(WS_URL, false);
-  if (forceSetup) {
+  listenForRemoteSpins();
+  if (isPanel()) {
     status(justAuthorized
-      ? "Токен Twitch сохранён. Для донатов нужен токен DonationAlerts."
-      : "Вставь секретный токен DonationAlerts и нажми «Скрыть», чтобы панель исчезла с эфира.", "info");
+      ? "Токен Twitch сохранён. Для донатов вставь токен DonationAlerts."
+      : "Это панель браузера. В OBS вставляй верхнюю ссылку: там настроек нет.", "info");
   }
   window.apexTest = () => ensureAudio().then(testSpin);
   if (params.has("demo")) {
