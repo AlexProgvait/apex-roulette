@@ -1260,13 +1260,7 @@ function bind() {
   $("btnTest").addEventListener("click", () => {
     ensureAudio().then(testSpin);
   });
-  $("btnHide").addEventListener("click", () => {
-    if (!configured()) {
-      status("Сначала вставь токен DonationAlerts, иначе панель откроется снова.", "err");
-      return;
-    }
-    hideSettings();
-  });
+  $("btnHide").addEventListener("click", hideSettings);
   $("btnRewards").addEventListener("click", async () => {
     const next = readForm();
     if (next.clientId && next.token) saveLocal(next);
@@ -1304,19 +1298,15 @@ function boot() {
   fillForm();
   bind();
   fit();
-  const forceSetup = params.has("setup");
-  if (configured() && !forceSetup) {
-    state.settingsOpen = false;
-    applyChrome();
-    if (state.config.daToken) connectDonations();
-    if (twitchReady()) connect(WS_URL, false);
-  } else {
-    state.settingsOpen = true;
-    applyChrome();
-    const hint = justAuthorized
-      ? "Токен Twitch сохранён. Для донатов всё равно нужен токен DonationAlerts."
-      : "Вставь секретный токен DonationAlerts. Twitch и двухфакторка не нужны.";
-    status(hint, "info");
+  const forceSetup = params.has("setup") || justAuthorized;
+  state.settingsOpen = forceSetup;
+  applyChrome();
+  if (state.config.daToken) connectDonations();
+  if (twitchReady()) connect(WS_URL, false);
+  if (forceSetup) {
+    status(justAuthorized
+      ? "Токен Twitch сохранён. Для донатов нужен токен DonationAlerts."
+      : "Вставь секретный токен DonationAlerts и нажми «Скрыть», чтобы панель исчезла с эфира.", "info");
   }
   window.apexTest = () => ensureAudio().then(testSpin);
   if (params.has("demo")) {
