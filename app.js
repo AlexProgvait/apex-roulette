@@ -334,6 +334,7 @@ function buildWheel(roster) {
     icon.setAttribute("y", iconAt.y - 18);
     icon.setAttribute("width", 36);
     icon.setAttribute("height", 36);
+    icon.setAttribute("preserveAspectRatio", "xMidYMid meet");
     rotor.appendChild(icon);
 
     const pos = polar(cx, cy, 142, center);
