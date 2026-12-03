@@ -644,8 +644,19 @@ input:focus, select:focus {
 
 .row, .split, .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: flex-end;
+}
+
+.actions { align-items: stretch; }
+
+.actions button {
+  flex: 1 1 9.5rem;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .split > label, .row .grow { flex: 1; }
@@ -664,6 +675,30 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: pointer;
   font-weight: 800;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .setup-card {
+    width: calc(100% - 16px);
+    margin: 8px auto 24px;
+    padding: 14px 12px 12px;
+  }
+
+  .setup-card h2 { font-size: 22px; }
+
+  .row, .split, .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions button,
+  .row button,
+  .split button {
+    width: 100%;
+  }
+
+  .checks { grid-template-columns: 1fr; }
 }
 
 button.primary {
