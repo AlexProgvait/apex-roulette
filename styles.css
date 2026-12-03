@@ -42,8 +42,7 @@ button, input, select {
 #vignette {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0.4) 100%);
+  background: transparent;
   opacity: 0;
 }
 
@@ -55,7 +54,7 @@ button, input, select {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.55));
+  filter: none;
 }
 
 #stage.show #panel-shell {
@@ -82,9 +81,7 @@ button, input, select {
   padding: 32px 52px 36px;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(90% 55% at 50% -8%, var(--accent-soft), transparent 46%),
-    linear-gradient(180deg, #171b26 0%, #0b0e14 100%);
+  background: transparent;
   clip-path: polygon(
     26px 0, calc(100% - 26px) 0, 100% 26px,
     100% calc(100% - 26px), calc(100% - 26px) 100%,
@@ -103,16 +100,7 @@ button, input, select {
   80% { transform: translateX(3px); }
 }
 
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(circle at 50% 42%, #000 15%, transparent 72%);
-  pointer-events: none;
-}
+.grid { display: none; }
 
 .frame {
   position: absolute;
@@ -123,10 +111,10 @@ button, input, select {
   pointer-events: none;
 }
 
-.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
-.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
-.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
-.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; border-left-color: transparent; }
+.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; border-right-color: transparent; }
+.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; border-left-color: transparent; }
+.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-right-color: transparent; }
 
 #flash {
   position: absolute;
