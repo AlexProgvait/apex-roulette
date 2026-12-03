@@ -9,26 +9,26 @@ const ROSTER = [
     en: "ASSAULT",
     color: "#ff4b3a",
     legends: [
-      { id: "bangalore", name: "Bangalore", title: "Профи-солдат", flavor: "Профессиональный солдат" },
-      { id: "fuse", name: "Fuse", title: "Подрывник", flavor: "Взрывной эксперт" },
-      { id: "maggie", name: "Mad Maggie", title: "Командирша", flavor: "Полевая командирша" },
-      { id: "ballistic", name: "Ballistic", title: "Стрелок", flavor: "Искусный стрелок" },
-      { id: "revenant", name: "Revenant", title: "Кошмар", flavor: "Синтетический кошмар" }
+      { id: "bangalore", name: "Бангалор", title: "Профессиональный солдат", flavor: "Профессиональный солдат" },
+      { id: "fuse", name: "Фьюз", title: "Подрывник", flavor: "Взрывной эксперт" },
+      { id: "maggie", name: "Безумная Мэгги", title: "Полевая командирша", flavor: "Полевая командирша" },
+      { id: "ballistic", name: "Баллистик", title: "Искусный стрелок", flavor: "Искусный стрелок" },
+      { id: "revenant", name: "Ревенант", title: "Синтетический кошмар", flavor: "Синтетический кошмар" }
     ]
   },
   {
     id: "skirmisher",
-    name: "Застрельщик",
+    name: "Столкновение",
     en: "SKIRMISHER",
     color: "#ffb000",
     legends: [
-      { id: "pathfinder", name: "Pathfinder", title: "Первопроходец", flavor: "Передовой разведчик" },
-      { id: "wraith", name: "Wraith", title: "Скитальщица", flavor: "Межпространственная скитальщица" },
-      { id: "octane", name: "Octane", title: "Сорвиголова", flavor: "Скоростной сорвиголова" },
-      { id: "horizon", name: "Horizon", title: "Гравитация", flavor: "Манипулятор гравитации" },
-      { id: "ash", name: "Ash", title: "Симулякр", flavor: "Острый зачинщик" },
-      { id: "alter", name: "Alter", title: "Пустота", flavor: "Взломщица пустоты" },
-      { id: "axle", name: "Axle", title: "Гонщик", flavor: "Боевой гонщик" }
+      { id: "pathfinder", name: "Патфайндер", title: "Передовой разведчик", flavor: "Передовой разведчик" },
+      { id: "wraith", name: "Рэйф", title: "Межпространственная скитальщица", flavor: "Межпространственная скитальщица" },
+      { id: "octane", name: "Октейн", title: "Скоростной сорвиголова", flavor: "Скоростной сорвиголова" },
+      { id: "horizon", name: "Хорайзон", title: "Повелительница гравитации", flavor: "Повелительница гравитации" },
+      { id: "ash", name: "Эш", title: "Злобная подстрекательница", flavor: "Злобная подстрекательница" },
+      { id: "alter", name: "Альтер", title: "Взломщица пустоты", flavor: "Взломщица пустоты" },
+      { id: "axle", name: "Аксель", title: "Боевой гонщик", flavor: "Боевой гонщик" }
     ]
   },
   {
@@ -37,12 +37,12 @@ const ROSTER = [
     en: "RECON",
     color: "#3aa0ff",
     legends: [
-      { id: "bloodhound", name: "Bloodhound", title: "Следопыт", flavor: "Технологичный следопыт" },
-      { id: "crypto", name: "Crypto", title: "Наблюдатель", flavor: "Эксперт наблюдения" },
-      { id: "valkyrie", name: "Valkyrie", title: "Крылатая", flavor: "Крылатая мстительница" },
-      { id: "seer", name: "Seer", title: "Засада", flavor: "Мастер засад" },
-      { id: "vantage", name: "Vantage", title: "Снайпер", flavor: "Снайпер-выживальщик" },
-      { id: "sparrow", name: "Sparrow", title: "Лучник", flavor: "Ловкий лучник" }
+      { id: "bloodhound", name: "Бладхаунд", title: "Технологичный следопыт", flavor: "Технологичный следопыт" },
+      { id: "crypto", name: "Крипто", title: "Эксперт наблюдения", flavor: "Эксперт наблюдения" },
+      { id: "valkyrie", name: "Валькирия", title: "Крылатая мстительница", flavor: "Крылатая мстительница" },
+      { id: "seer", name: "Сиар", title: "Мастер засад", flavor: "Мастер засад" },
+      { id: "vantage", name: "Вантедж", title: "Снайпер-выживальщик", flavor: "Снайпер-выживальщик" },
+      { id: "sparrow", name: "Спарроу", title: "Ловкий лучник", flavor: "Ловкий лучник" }
     ]
   },
   {
@@ -51,12 +51,12 @@ const ROSTER = [
     en: "SUPPORT",
     color: "#3ddc97",
     legends: [
-      { id: "gibraltar", name: "Gibraltar", title: "Крепость", flavor: "Щитовая крепость" },
-      { id: "lifeline", name: "Lifeline", title: "Медик", flavor: "Боевой медик" },
-      { id: "mirage", name: "Mirage", title: "Трюкач", flavor: "Голографический трюкач" },
-      { id: "loba", name: "Loba", title: "Воровка", flavor: "Транслоцирующая воровка" },
-      { id: "newcastle", name: "Newcastle", title: "Защитник", flavor: "Героический защитник" },
-      { id: "conduit", name: "Conduit", title: "Щиты", flavor: "Целительница щитов" }
+      { id: "gibraltar", name: "Гибралтар", title: "Щитовая крепость", flavor: "Щитовая крепость" },
+      { id: "lifeline", name: "Лайфлайн", title: "Боевой медик", flavor: "Боевой медик" },
+      { id: "mirage", name: "Мираж", title: "Голографический трюкач", flavor: "Голографический трюкач" },
+      { id: "loba", name: "Лоба", title: "Транслоцирующая воровка", flavor: "Транслоцирующая воровка" },
+      { id: "newcastle", name: "Ньюкасл", title: "Героический защитник", flavor: "Героический защитник" },
+      { id: "conduit", name: "Кондуит", title: "Целительница щитов", flavor: "Целительница щитов" }
     ]
   },
   {
@@ -65,10 +65,10 @@ const ROSTER = [
     en: "CONTROLLER",
     color: "#c084fc",
     legends: [
-      { id: "caustic", name: "Caustic", title: "Токсиколог", flavor: "Токсичный ловец" },
-      { id: "wattson", name: "Wattson", title: "Статика", flavor: "Статический защитник" },
-      { id: "rampart", name: "Rampart", title: "Модификатор", flavor: "Модификатор оружия" },
-      { id: "catalyst", name: "Catalyst", title: "Каталист", flavor: "Защитная заклинательница" }
+      { id: "caustic", name: "Каустик", title: "Токсичный ловец", flavor: "Токсичный ловец" },
+      { id: "wattson", name: "Ваттсон", title: "Статический защитник", flavor: "Статический защитник" },
+      { id: "rampart", name: "Рампарт", title: "Модификатор оружия", flavor: "Модификатор оружия" },
+      { id: "catalyst", name: "Каталист", title: "Защитная заклинательница", flavor: "Защитная заклинательница" }
     ]
   }
 ];
@@ -318,15 +318,32 @@ function buildWheel(roster) {
     path.setAttribute("fill", cls.color);
     rotor.appendChild(path);
 
-    const pos = polar(cx, cy, 178, center);
+    const iconAt = polar(cx, cy, 196, center);
+    const badge = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    badge.setAttribute("cx", iconAt.x);
+    badge.setAttribute("cy", iconAt.y);
+    badge.setAttribute("r", 28);
+    badge.setAttribute("fill", "rgba(255,255,255,0.94)");
+    rotor.appendChild(badge);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    const iconSrc = `classes/${cls.id}.svg`;
+    icon.setAttribute("href", iconSrc);
+    icon.setAttributeNS("http://www.w3.org/1999/xlink", "href", iconSrc);
+    icon.setAttribute("x", iconAt.x - 18);
+    icon.setAttribute("y", iconAt.y - 18);
+    icon.setAttribute("width", 36);
+    icon.setAttribute("height", 36);
+    rotor.appendChild(icon);
+
+    const pos = polar(cx, cy, 142, center);
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("x", pos.x);
     text.setAttribute("y", pos.y);
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("dominant-baseline", "middle");
     text.setAttribute("transform", `rotate(${center} ${pos.x} ${pos.y})`);
-    text.setAttribute("font-size", cls.en.length > 9 ? "15" : "18");
-    text.textContent = cls.en;
+    text.setAttribute("font-size", cls.name.length > 8 ? "13" : "16");
+    text.textContent = cls.name.toUpperCase();
     rotor.appendChild(text);
     return path;
   });
@@ -375,10 +392,20 @@ function segmentAtTop(rotation, n) {
   return index;
 }
 
-function setHub(name) {
+function setHub(cls) {
   const el = $("hub-label");
+  const icon = $("hub-icon");
+  const name = cls ? cls.name : "Класс";
   el.textContent = name;
-  el.style.fontSize = name.length > 10 ? "12px" : name.length > 8 ? "14px" : "16px";
+  el.style.fontSize = name.length > 10 ? "11px" : name.length > 8 ? "13px" : "15px";
+  if (!icon) return;
+  if (!cls) {
+    icon.hidden = true;
+    icon.removeAttribute("src");
+    return;
+  }
+  icon.src = `classes/${cls.id}.svg`;
+  icon.hidden = false;
 }
 
 function highlightWedge(index) {
@@ -397,7 +424,7 @@ function spinWheel(winnerId, roster) {
   const final = -(spins * 360 + index * seg) + jitter;
   const start = -Math.random() * 360;
   const dur = TIMING.classSpin;
-  setHub(roster[segmentAtTop(start, n)].name);
+  setHub(roster[segmentAtTop(start, n)]);
   setRotor(start);
 
   return new Promise((resolve) => {
@@ -412,7 +439,7 @@ function spinWheel(winnerId, roster) {
       const segNow = segmentAtTop(rot, n);
       if (segNow !== lastSeg) {
         lastSeg = segNow;
-        setHub(roster[segNow].name);
+        setHub(roster[segNow]);
         setAccent(roster[segNow].color);
         if (t > 0.04 && now - lastTick > 42) {
           lastTick = now;
@@ -423,7 +450,7 @@ function spinWheel(winnerId, roster) {
       else {
         setRotor(final);
         highlightWedge(index);
-        setHub(roster[index].name);
+        setHub(roster[index]);
         setAccent(roster[index].color);
         lockSound(roster[index].color);
         flash();
@@ -451,12 +478,12 @@ function makeStrip(legends, winnerId) {
 }
 
 function cardHTML(legend, cls) {
-  const size = legend.name.length > 10 ? 15 : legend.name.length > 8 ? 17 : 22;
+  const size = legend.name.length > 12 ? 16 : legend.name.length > 9 ? 18 : 22;
   return `<article class="legend-card" style="--c:${cls.color}">
     <img class="card-art" src="legends/${legend.id}.png" alt="">
     <div class="card-shade"></div>
     <div class="card-copy">
-      <div class="card-en">${cls.en}</div>
+      <div class="card-en">${cls.name}</div>
       <div class="card-name" style="font-size:${size}px">${legend.name}</div>
       <div class="card-title">${legend.title}</div>
     </div>
@@ -541,7 +568,7 @@ function renderResult(cls, legend, redeem) {
   $("result-name").textContent = legend.name;
   $("result-name").style.fontSize = legend.name.length > 11 ? "56px" : "72px";
   $("result-flavor").textContent = legend.flavor;
-  $("result-class").textContent = `${cls.name} · ${cls.en}`;
+  $("result-class").textContent = cls.name;
   const by = redeem.user_name ? `Запустил ${redeem.user_name}` : "";
   $("result-by").textContent = by;
   const avatar = $("avatar");
@@ -598,7 +625,7 @@ async function play(redeem) {
 
   setPhase("legend");
   $("phase-label").textContent = "Крутим легенду";
-  $("class-badge").textContent = `${cls.name} · ${cls.en}`;
+  $("class-badge").textContent = cls.name;
   setAccent(cls.color);
   await sleep(TIMING.legendIn);
   await spinLegend(cls, legend.id);
@@ -791,7 +818,7 @@ function renderToggles() {
     const group = document.createElement("div");
     group.className = "class-group";
     const title = document.createElement("h3");
-    title.textContent = `${cls.name} · ${cls.en}`;
+    title.textContent = cls.name;
     title.style.color = cls.color;
     const grid = document.createElement("div");
     grid.className = "checks";
