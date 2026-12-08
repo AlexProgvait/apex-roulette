@@ -1,94 +1,112 @@
-/* Рулетка Apex для OBS.
-   Ростер на декабрь 2026: 28 легенд, классы как на вики и в хабе EA.
-   Новую легенду можно дописать в ROSTER. */
+/* Рулетка оружия Apex для OBS.
+   Список сверен 8 декабря 2026 с русской статьёй EA и вики.
+   Новую пушку можно дописать в ROSTER. */
 
 const ROSTER = [
   {
-    id: "assault",
-    name: "Штурм",
-    en: "ASSAULT",
+    id: "ar",
+    name: "Винтовки",
+    full: "Штурмовые винтовки",
     color: "#ff4b3a",
-    legends: [
-      { id: "bangalore", name: "Бангалор", title: "Профессиональный солдат", flavor: "Профессиональный солдат" },
-      { id: "fuse", name: "Фьюз", title: "Подрывник", flavor: "Взрывной эксперт" },
-      { id: "maggie", name: "Безумная Мэгги", title: "Полевая командирша", flavor: "Полевая командирша" },
-      { id: "ballistic", name: "Баллистик", title: "Искусный стрелок", flavor: "Искусный стрелок" },
-      { id: "revenant", name: "Ревенант", title: "Синтетический кошмар", flavor: "Синтетический кошмар" }
+    weapons: [
+      { id: "havoc", name: "Винтовка ХАОС" },
+      { id: "flatline", name: "VK-47 «Флэтлайн»" },
+      { id: "hemlok", name: "ШВ «Хемлок»" },
+      { id: "r301", name: "Карабин R-301" },
+      { id: "nemesis", name: "ШВ «Возмездие»" }
     ]
   },
   {
-    id: "skirmisher",
-    name: "Столкновение",
-    en: "SKIRMISHER",
+    id: "smg",
+    name: "ПП",
+    full: "Пистолеты-пулемёты",
     color: "#ffb000",
-    legends: [
-      { id: "pathfinder", name: "Патфайндер", title: "Передовой разведчик", flavor: "Передовой разведчик" },
-      { id: "wraith", name: "Рэйф", title: "Межпространственная скитальщица", flavor: "Межпространственная скитальщица" },
-      { id: "octane", name: "Октейн", title: "Скоростной сорвиголова", flavor: "Скоростной сорвиголова" },
-      { id: "horizon", name: "Хорайзон", title: "Повелительница гравитации", flavor: "Повелительница гравитации" },
-      { id: "ash", name: "Эш", title: "Злобная подстрекательница", flavor: "Злобная подстрекательница" },
-      { id: "alter", name: "Альтер", title: "Взломщица пустоты", flavor: "Взломщица пустоты" },
-      { id: "axle", name: "Аксель", title: "Боевой гонщик", flavor: "Боевой гонщик" }
+    weapons: [
+      { id: "alternator", name: "ПП «Сменщик»" },
+      { id: "prowler", name: "ПП «Ищейка»" },
+      { id: "r99", name: "ПП R-99" },
+      { id: "volt", name: "ПП «Вольт»" },
+      { id: "car", name: "ПП C.A.R." }
     ]
   },
   {
-    id: "recon",
-    name: "Разведка",
-    en: "RECON",
-    color: "#3aa0ff",
-    legends: [
-      { id: "bloodhound", name: "Бладхаунд", title: "Технологичный следопыт", flavor: "Технологичный следопыт" },
-      { id: "crypto", name: "Крипто", title: "Эксперт наблюдения", flavor: "Эксперт наблюдения" },
-      { id: "valkyrie", name: "Валькирия", title: "Крылатая мстительница", flavor: "Крылатая мстительница" },
-      { id: "seer", name: "Сиар", title: "Мастер засад", flavor: "Мастер засад" },
-      { id: "vantage", name: "Вантедж", title: "Снайпер-выживальщик", flavor: "Снайпер-выживальщик" },
-      { id: "sparrow", name: "Спарроу", title: "Ловкий лучник", flavor: "Ловкий лучник" }
-    ]
-  },
-  {
-    id: "support",
-    name: "Поддержка",
-    en: "SUPPORT",
+    id: "lmg",
+    name: "Пулемёты",
+    full: "Ручные пулемёты",
     color: "#3ddc97",
-    legends: [
-      { id: "gibraltar", name: "Гибралтар", title: "Щитовая крепость", flavor: "Щитовая крепость" },
-      { id: "lifeline", name: "Лайфлайн", title: "Боевой медик", flavor: "Боевой медик" },
-      { id: "mirage", name: "Мираж", title: "Голографический трюкач", flavor: "Голографический трюкач" },
-      { id: "loba", name: "Лоба", title: "Транслоцирующая воровка", flavor: "Транслоцирующая воровка" },
-      { id: "newcastle", name: "Ньюкасл", title: "Героический защитник", flavor: "Героический защитник" },
-      { id: "conduit", name: "Кондуит", title: "Целительница щитов", flavor: "Целительница щитов" }
+    weapons: [
+      { id: "devotion", name: "РП «Преданность»" },
+      { id: "lstar", name: "ЭП L-STAR" },
+      { id: "spitfire", name: "M600 «Спитфайр»" },
+      { id: "rampage", name: "РП «Неистовство»" }
     ]
   },
   {
-    id: "controller",
-    name: "Контроль",
-    en: "CONTROLLER",
-    color: "#c084fc",
-    legends: [
-      { id: "caustic", name: "Каустик", title: "Токсичный ловец", flavor: "Токсичный ловец" },
-      { id: "wattson", name: "Ваттсон", title: "Статический защитник", flavor: "Статический защитник" },
-      { id: "rampart", name: "Рампарт", title: "Модификатор оружия", flavor: "Модификатор оружия" },
-      { id: "catalyst", name: "Каталист", title: "Защитная заклинательница", flavor: "Защитная заклинательница" }
+    id: "marksman",
+    name: "Марксман",
+    full: "Марксман",
+    color: "#3aa0ff",
+    weapons: [
+      { id: "g7", name: "Разведчик G7" },
+      { id: "tripletake", name: "«Тройной эффект»" },
+      { id: "repeater", name: "Магазинная винтовка 30-30" },
+      { id: "bocek", name: "«Боцек» 2.0" }
+    ]
+  },
+  {
+    id: "sniper",
+    name: "Снайпер",
+    full: "Снайперские винтовки",
+    color: "#9b7bff",
+    weapons: [
+      { id: "charge", name: "Энерговинтовка" },
+      { id: "longbow", name: "МВ «Длинный лук»" },
+      { id: "kraber", name: "Крабер .50" },
+      { id: "sentinel", name: "«Страж»" }
+    ]
+  },
+  {
+    id: "shotgun",
+    name: "Дробовик",
+    full: "Дробовики",
+    color: "#ff6a2a",
+    weapons: [
+      { id: "eva", name: "EVA-8 Авто" },
+      { id: "mastiff", name: "«Мастифф»" },
+      { id: "mozambique", name: "Дробовик «Мозамбик»" },
+      { id: "peacekeeper", name: "«Миротворец»" }
+    ]
+  },
+  {
+    id: "pistol",
+    name: "Пистолет",
+    full: "Пистолеты",
+    color: "#f2d34a",
+    weapons: [
+      { id: "re45", name: "RE-45 Авто" },
+      { id: "p2020", name: "P2020" },
+      { id: "wingman", name: "Ведомый" }
     ]
   }
 ];
 
 const TIMING = {
-  intro: 680,
-  classSpin: 5200,
-  classHold: 1600,
-  legendIn: 420,
-  legendSpin: 5800,
-  legendHold: 1100,
+  intro: 560,
+  classSpin: 4800,
+  classHold: 1000,
+  legendIn: 360,
+  legendSpin: 5200,
+  legendHold: 780,
   outro: 480
 };
 
 const VIEW_W = 1040;
-const CARD_W = 196;
-const GAP = 14;
+const CARD_W = 280;
+const GAP = 16;
 const STEP = CARD_W + GAP;
 const CENTER_X = (VIEW_W - CARD_W) / 2;
-const STORAGE_KEY = "apex-roulette-v1";
+const STORAGE_KEY = "apex-weapon-roulette-v1";
+const LEGACY_KEY = "apex-roulette-v1";
 const WS_URL = "wss://eventsub.wss.twitch.tv/ws";
 
 const $ = (id) => document.getElementById(id);
@@ -127,7 +145,8 @@ function defaultConfig() {
     daSocket: 0,
     volume: 40,
     hold: 7,
-    excluded: []
+    excludedClasses: [],
+    excludedWeapons: []
   };
 }
 
@@ -190,9 +209,19 @@ function listenForRemoteSpins() {
       return;
     }
     if (payload.type !== "spin") return;
+    const id = payload.id ? String(payload.id) : "";
+    if (id) {
+      state.seenDonations = state.seenDonations || new Set();
+      if (state.seenDonations.has(id)) return;
+      state.seenDonations.add(id);
+    }
     enqueue({
       user_name: payload.name || "Тест",
-      reward: { title: "Тест", cost: 0 }
+      reward: {
+        title: payload.title || "Тест",
+        cost: Number(payload.cost) || 0,
+        unit: payload.unit || ""
+      }
     });
   };
   source.onerror = () => log("Нет связи с кнопкой теста в браузере, повторю сам");
@@ -219,11 +248,34 @@ async function sendRemoteSpin() {
 function loadConfig() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state.config = { ...defaultConfig(), ...JSON.parse(raw) };
+    if (raw) {
+      state.config = { ...defaultConfig(), ...JSON.parse(raw) };
+    } else {
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy) {
+        const old = JSON.parse(legacy);
+        state.config = {
+          ...defaultConfig(),
+          clientId: old.clientId || "",
+          redirectUri: old.redirectUri || "http://localhost",
+          token: old.token || "",
+          channel: old.channel || "",
+          rewardId: old.rewardId || "",
+          rewardTitle: old.rewardTitle || "",
+          daToken: old.daToken || "",
+          minAmount: old.minAmount ?? 50,
+          daSocket: old.daSocket || 0,
+          volume: old.volume ?? 40,
+          hold: old.hold ?? 7
+        };
+        saveLocal(state.config);
+      }
+    }
   } catch (err) {
     console.warn(err);
   }
   const q = new URLSearchParams(location.search);
+  const hadSecret = Boolean(q.get("client_id") || q.get("token") || q.get("da"));
   if (q.get("client_id")) state.config.clientId = q.get("client_id").trim();
   if (q.get("token")) state.config.token = extractToken(q.get("token"));
   if (q.get("channel")) state.config.channel = q.get("channel").trim();
@@ -237,6 +289,22 @@ function loadConfig() {
       state.config.redirectUri = redirect;
     }
   }
+  if (hadSecret) {
+    saveLocal(state.config);
+    scrubAddressSecrets();
+  }
+}
+
+function scrubAddressSecrets() {
+  const url = new URL(location.href);
+  let dirty = false;
+  ["da", "token", "client_id"].forEach((key) => {
+    if (!url.searchParams.has(key)) return;
+    url.searchParams.delete(key);
+    dirty = true;
+  });
+  if (!dirty) return;
+  try { history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`); } catch (err) { console.warn(err); }
 }
 
 function absorbHashToken() {
@@ -265,11 +333,15 @@ function configured() {
 }
 
 function availableRoster() {
-  const banned = new Set(state.config.excluded || []);
-  return ROSTER.map((cls) => ({
-    ...cls,
-    legends: cls.legends.filter((legend) => !banned.has(legend.id))
-  })).filter((cls) => cls.legends.length);
+  const bannedClass = new Set(state.config.excludedClasses || []);
+  const bannedGun = new Set(state.config.excludedWeapons || []);
+  return ROSTER
+    .filter((cls) => !bannedClass.has(cls.id))
+    .map((cls) => ({
+      ...cls,
+      weapons: cls.weapons.filter((weapon) => !bannedGun.has(weapon.id))
+    }))
+    .filter((cls) => cls.weapons.length);
 }
 
 function cancelledError() {
@@ -328,11 +400,10 @@ function hexAlpha(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-function setPhase(phase) {
+function setPhase(phase, slot) {
   $("panel").dataset.phase = phase;
-  const order = ["class", "legend", "result"];
-  const index = order.indexOf(phase);
-  order.forEach((name, i) => {
+  const index = phase === "result" ? 2 : slot === 2 ? 1 : 0;
+  ["first", "second", "result"].forEach((name, i) => {
     const el = $(`step-${name}`);
     el.classList.toggle("on", i === index);
     el.classList.toggle("done", i < index);
@@ -353,9 +424,13 @@ function showStage() {
   startBar();
 }
 
+function cycleMs() {
+  return TIMING.classSpin + TIMING.classHold + TIMING.legendIn + TIMING.legendSpin + TIMING.legendHold;
+}
+
 function startBar() {
   const bar = $("bar").firstElementChild;
-  const ms = TIMING.intro + TIMING.classSpin + TIMING.classHold + TIMING.legendIn + TIMING.legendSpin + TIMING.legendHold + holdMs() + TIMING.outro;
+  const ms = TIMING.intro + cycleMs() * 2 + holdMs() + TIMING.outro;
   bar.style.transition = "none";
   bar.style.transform = "scaleX(1)";
   void bar.offsetWidth;
@@ -430,21 +505,21 @@ function buildWheel(roster) {
     path.setAttribute("fill", cls.color);
     rotor.appendChild(path);
 
-    const iconAt = polar(cx, cy, 196, center);
+    const iconAt = polar(cx, cy, 198, center);
     const badge = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     badge.setAttribute("cx", iconAt.x);
     badge.setAttribute("cy", iconAt.y);
-    badge.setAttribute("r", 28);
+    badge.setAttribute("r", 32);
     badge.setAttribute("fill", "rgba(255,255,255,0.94)");
     rotor.appendChild(badge);
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "image");
     const iconSrc = `classes/${cls.id}.svg`;
     icon.setAttribute("href", iconSrc);
     icon.setAttributeNS("http://www.w3.org/1999/xlink", "href", iconSrc);
-    icon.setAttribute("x", iconAt.x - 18);
-    icon.setAttribute("y", iconAt.y - 18);
-    icon.setAttribute("width", 36);
-    icon.setAttribute("height", 36);
+    icon.setAttribute("x", iconAt.x - 22);
+    icon.setAttribute("y", iconAt.y - 22);
+    icon.setAttribute("width", 44);
+    icon.setAttribute("height", 44);
     icon.setAttribute("preserveAspectRatio", "xMidYMid meet");
     rotor.appendChild(icon);
 
@@ -455,7 +530,7 @@ function buildWheel(roster) {
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("dominant-baseline", "middle");
     text.setAttribute("transform", `rotate(${center} ${pos.x} ${pos.y})`);
-    text.setAttribute("font-size", cls.name.length > 8 ? "13" : "16");
+    text.setAttribute("font-size", cls.name.length > 8 ? "12" : "15");
     text.textContent = cls.name.toUpperCase();
     rotor.appendChild(text);
     return path;
@@ -612,21 +687,20 @@ function makeStrip(legends, winnerId) {
   return { strip, landing };
 }
 
-function cardHTML(legend, cls) {
-  const size = legend.name.length > 12 ? 16 : legend.name.length > 9 ? 18 : 22;
-  return `<article class="legend-card" style="--c:${cls.color}">
-    <img class="card-art" src="legends/${legend.id}.png" alt="">
+function cardHTML(weapon, cls) {
+  const size = weapon.name.length > 24 ? 14 : weapon.name.length > 16 ? 16 : 18;
+  return `<article class="weapon-card" style="--c:${cls.color}">
+    <img class="card-art" src="weapons/${weapon.id}.svg" alt="">
     <div class="card-shade"></div>
     <div class="card-copy">
-      <div class="card-en">${cls.name}</div>
-      <div class="card-name" style="font-size:${size}px">${legend.name}</div>
-      <div class="card-title">${legend.title}</div>
+      <div class="card-en">${cls.full}</div>
+      <div class="card-name" style="font-size:${size}px">${weapon.name}</div>
     </div>
   </article>`;
 }
 
 function spinLegend(cls, winnerId) {
-  const { strip, landing } = makeStrip(cls.legends, winnerId);
+  const { strip, landing } = makeStrip(cls.weapons, winnerId);
   const track = $("legend-track");
   track.innerHTML = strip.map((legend) => cardHTML(legend, cls)).join("");
   const cards = [...track.children];
@@ -701,14 +775,40 @@ function burst(color) {
   }
 }
 
-function renderResult(cls, legend, redeem) {
-  const art = $("result-art");
-  art.src = `legends/${legend.id}.png`;
-  art.alt = legend.name;
-  $("result-name").textContent = legend.name;
-  $("result-name").style.fontSize = legend.name.length > 11 ? "56px" : "72px";
-  $("result-flavor").textContent = legend.flavor;
-  $("result-class").textContent = cls.name;
+function gunPlate(pick, kicker) {
+  const card = document.createElement("article");
+  card.className = "result-gun";
+  card.style.setProperty("--c", pick.cls.color);
+  const art = document.createElement("img");
+  art.className = "gun-art";
+  art.src = `weapons/${pick.weapon.id}.svg`;
+  art.alt = pick.weapon.name;
+  const plate = document.createElement("div");
+  plate.className = "gun-plate";
+  plate.appendChild(art);
+  const label = document.createElement("div");
+  label.className = "result-kicker";
+  label.textContent = kicker;
+  const name = document.createElement("div");
+  name.className = "gun-name";
+  name.textContent = pick.weapon.name;
+  name.style.fontSize = pick.weapon.name.length > 22 ? "26px" : pick.weapon.name.length > 16 ? "30px" : "36px";
+  const klass = document.createElement("div");
+  klass.className = "result-class";
+  const icon = document.createElement("img");
+  icon.src = `classes/${pick.cls.id}.svg`;
+  icon.alt = "";
+  klass.append(icon, document.createTextNode(pick.cls.full));
+  card.append(plate, label, name, klass);
+  return card;
+}
+
+function renderPair(first, second, redeem) {
+  const pair = $("result-pair");
+  const mark = document.createElement("div");
+  mark.className = "pair-mark";
+  mark.textContent = "+";
+  pair.replaceChildren(gunPlate(first, "Первая"), mark, gunPlate(second, "Вторая"));
   const by = redeem.user_name ? `Запустил ${redeem.user_name}` : "";
   $("result-by").textContent = by;
   const avatar = $("avatar");
@@ -718,35 +818,68 @@ function renderResult(cls, legend, redeem) {
     avatar.src = redeem._avatar;
     avatar.hidden = false;
   }
-  burst(cls.color);
+  burst(first.cls.color);
 }
 
 function fillMeta(redeem) {
   const bits = [];
   if (redeem.user_name) bits.push(redeem.user_name);
   if (redeem.reward?.title) bits.push(redeem.reward.title);
-  if (redeem.reward?.cost) bits.push(`${redeem.reward.cost} ${redeem.reward.unit || "баллов"}`);
+  if (redeem.reward?.cost) {
+    const unit = redeem.reward.unit;
+    bits.push(unit ? `${redeem.reward.cost} ${unit}` : String(redeem.reward.cost));
+  }
   $("meta").textContent = bits.join("  ·  ");
+}
+
+function rollWeapon(roster) {
+  const cls = roster[Math.floor(Math.random() * roster.length)];
+  const weapon = cls.weapons[Math.floor(Math.random() * cls.weapons.length)];
+  return { cls, weapon };
+}
+
+async function runSlot(slot, pick, roster) {
+  const which = slot === 1 ? "первой" : "второй";
+  setPhase("class", slot);
+  setAccent("#ffc46b");
+  $("phase-label").textContent = `Класс ${which} пушки`;
+  $("class-badge").textContent = "";
+  if (slot === 1) await sleep(TIMING.intro);
+  else {
+    whoosh();
+    await sleep(280);
+  }
+  await spinWheel(pick.cls.id, roster);
+  $("phase-label").textContent = pick.cls.full;
+  await sleep(TIMING.classHold);
+
+  setPhase("weapon", slot);
+  $("phase-label").textContent = slot === 1 ? "Первая пушка" : "Вторая пушка";
+  $("class-badge").textContent = pick.cls.full;
+  setAccent(pick.cls.color);
+  await sleep(TIMING.legendIn);
+  await spinLegend(pick.cls, pick.weapon.id);
+  await sleep(TIMING.legendHold);
 }
 
 async function play(redeem) {
   const runId = state.runId;
   try {
-    await runPlay(redeem);
+    await runSpin(redeem);
   } catch (err) {
     if (err?.name === "SpinCancelled" || state.runId !== runId) return;
     throw err;
   }
 }
 
-async function runPlay(redeem) {
+async function runSpin(redeem) {
   const roster = availableRoster();
   if (!roster.length) {
-    log("Все легенды выключены в настройках");
+    log("Все пушки выключены в настройках");
     return;
   }
-  const cls = roster[Math.floor(Math.random() * roster.length)];
-  const legend = cls.legends[Math.floor(Math.random() * cls.legends.length)];
+  const first = rollWeapon(roster);
+  const second = rollWeapon(roster);
   if (redeem.user_id) {
     profileOf(redeem.user_id).then((url) => {
       if (!url) return;
@@ -763,28 +896,14 @@ async function runPlay(redeem) {
   await ensureAudio();
   whoosh();
   showStage();
-  setPhase("class");
-  setAccent("#ffc46b");
   fillMeta(redeem);
-  $("phase-label").textContent = "Определяем класс";
-  $("class-badge").textContent = "";
-  await sleep(TIMING.intro);
-  await spinWheel(cls.id, roster);
-  $("phase-label").textContent = "Класс выбран";
-  await sleep(TIMING.classHold);
-
-  setPhase("legend");
-  $("phase-label").textContent = "Крутим легенду";
-  $("class-badge").textContent = cls.name;
-  setAccent(cls.color);
-  await sleep(TIMING.legendIn);
-  await spinLegend(cls, legend.id);
-  $("phase-label").textContent = "Легенда выбрана";
-  await sleep(TIMING.legendHold);
+  await runSlot(1, first, roster);
+  await runSlot(2, second, roster);
 
   setPhase("result");
-  $("phase-label").textContent = "Легенда матча";
-  renderResult(cls, legend, redeem);
+  setAccent("#ffc46b");
+  $("phase-label").textContent = "Две пушки";
+  renderPair(first, second, redeem);
   sting();
   await sleep(holdMs());
   await hideStage();
@@ -818,6 +937,10 @@ async function pump() {
   } finally {
     if (state.runId === runId) {
       state.busy = false;
+      if (isPanel() && !state.queue.length) {
+        state.settingsOpen = true;
+        applyChrome();
+      }
       if (state.queue.length) pump();
     }
   }
@@ -989,26 +1112,37 @@ function fillForm() {
 }
 
 function renderToggles() {
-  const banned = new Set(state.config.excluded || []);
+  const bannedClass = new Set(state.config.excludedClasses || []);
+  const bannedGun = new Set(state.config.excludedWeapons || []);
   const root = $("legend-toggles");
   root.replaceChildren();
   ROSTER.forEach((cls) => {
     const group = document.createElement("div");
     group.className = "class-group";
-    const title = document.createElement("h3");
-    title.textContent = cls.name;
-    title.style.color = cls.color;
+    const title = document.createElement("label");
+    title.className = "class-toggle";
+    const classInput = document.createElement("input");
+    classInput.type = "checkbox";
+    classInput.dataset.classId = cls.id;
+    classInput.checked = !bannedClass.has(cls.id);
+    const heading = document.createElement("span");
+    heading.textContent = cls.full;
+    heading.style.color = cls.color;
+    title.append(classInput, heading);
     const grid = document.createElement("div");
     grid.className = "checks";
-    cls.legends.forEach((legend) => {
+    cls.weapons.forEach((weapon) => {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "checkbox";
-      input.dataset.legend = legend.id;
-      input.checked = !banned.has(legend.id);
-      label.append(input, document.createTextNode(legend.name));
+      input.dataset.weapon = weapon.id;
+      input.checked = !bannedGun.has(weapon.id);
+      label.append(input, document.createTextNode(weapon.name));
       grid.appendChild(label);
     });
+    const paint = () => grid.classList.toggle("dim", !classInput.checked);
+    classInput.addEventListener("change", paint);
+    paint();
     group.append(title, grid);
     root.appendChild(group);
   });
@@ -1019,9 +1153,12 @@ function readForm() {
   const rewardId = select.options.length > 1 ? select.value : (state.config.rewardId || "");
   const selected = select.selectedOptions[0];
   const titleFromList = selected && selected.value ? selected.textContent.replace(/\s+\(\d+.*\)$/, "") : "";
-  const excluded = [...document.querySelectorAll("[data-legend]")]
+  const excludedClasses = [...document.querySelectorAll("[data-class-id]")]
     .filter((el) => !el.checked)
-    .map((el) => el.dataset.legend);
+    .map((el) => el.dataset.classId);
+  const excludedWeapons = [...document.querySelectorAll("[data-weapon]")]
+    .filter((el) => !el.checked)
+    .map((el) => el.dataset.weapon);
   return {
     clientId: $("clientId").value.trim(),
     redirectUri: ($("redirectUri").value.trim() || "http://localhost"),
@@ -1034,7 +1171,8 @@ function readForm() {
     daSocket: state.config.daSocket || 0,
     volume: Number($("volume").value),
     hold: Number($("hold").value),
-    excluded
+    excludedClasses,
+    excludedWeapons
   };
 }
 
@@ -1266,20 +1404,42 @@ function onDonation(data, socketNo) {
   const amount = Number(data.amount_main ?? data.amount);
   const min = Number(state.config.minAmount) || 50;
   const name = data.username || "Аноним";
+  const rawAmount = Number(data.amount);
+  const currency = typeof data.currency === "string" ? data.currency.trim() : "";
+  const unit = currency && Number.isFinite(rawAmount) && Math.abs(rawAmount - amount) < 0.05 ? currency : "";
   if (!Number.isFinite(amount) || amount + 0.001 < min) {
     log(`Донат ${name}: ${amount} — меньше порога ${min}`);
     return;
   }
   rememberDonationSocket(socketNo);
-  log(`Донат ${name}: ${amount}`);
-  enqueue({
+  log(`Донат ${name}: ${unit ? `${amount} ${unit}` : amount}`);
+  const redeem = {
+    donationId: id,
     user_name: name,
     reward: {
       title: "DonationAlerts",
-      cost: Number.isInteger(amount) ? amount : Math.round(amount),
-      unit: "₽"
+      cost: Number.isInteger(amount) ? amount : Math.round(amount * 100) / 100,
+      unit
     }
-  });
+  };
+  if (isPanel()) relaySpin(redeem);
+  enqueue(redeem);
+}
+
+function relaySpin(redeem) {
+  const room = ensureRoom();
+  const payload = {
+    type: "spin",
+    name: redeem.user_name || "Донат",
+    title: redeem.reward?.title || "DonationAlerts",
+    cost: redeem.reward?.cost || 0,
+    unit: redeem.reward?.unit || "",
+    id: redeem.donationId || ""
+  };
+  fetch(`https://ntfy.sh/${topicFor(room)}`, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  }).catch((err) => log(err.message || "Не удалось отправить розыгрыш в OBS"));
 }
 
 function openDonationSocket(number, token) {
@@ -1301,7 +1461,7 @@ function openDonationSocket(number, token) {
     announce();
     if (!state.daReady) {
       state.daReady = true;
-      status(`DonationAlerts на связи. Донат от ${state.config.minAmount} ₽ запускает рулетку.`, "ok");
+      status(`DonationAlerts на связи. Донат от ${state.config.minAmount} в валюте аккаунта запускает рулетку.`, "ok");
       log("Сокет DonationAlerts открыт");
     }
   });
@@ -1436,6 +1596,7 @@ function bind() {
   document.addEventListener("keydown", (ev) => {
     const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName);
     if (ev.key === "F2") {
+      if (!isPanel()) return;
       ev.preventDefault();
       if (state.settingsOpen) hideSettings();
       else openSettings();

@@ -222,7 +222,7 @@ h1 em {
 }
 
 #panel[data-phase="class"] #class-phase,
-#panel[data-phase="legend"] #legend-phase,
+#panel[data-phase="weapon"] #weapon-phase,
 #panel[data-phase="result"] #result {
   opacity: 1;
   transform: none;
@@ -239,10 +239,10 @@ h1 em {
 #wheel text {
   font-family: "Exo 2", "Segoe UI", sans-serif;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   fill: #fff;
   stroke: rgba(0, 0, 0, 0.55);
-  stroke-width: 5px;
+  stroke-width: 4px;
   paint-order: stroke;
 }
 
@@ -312,12 +312,12 @@ h1 em {
 #legend-stage {
   position: relative;
   width: 1040px;
-  height: 300px;
+  height: 260px;
 }
 
 #legend-window {
   width: 1040px;
-  height: 300px;
+  height: 260px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
@@ -332,10 +332,10 @@ h1 em {
   will-change: transform;
 }
 
-.legend-card {
-  width: 196px;
-  height: 264px;
-  flex: 0 0 196px;
+.weapon-card {
+  width: 280px;
+  height: 220px;
+  flex: 0 0 280px;
   position: relative;
   padding: 0;
   background: #10141c;
@@ -349,11 +349,14 @@ h1 em {
 
 .card-art {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  left: 14px;
+  right: 14px;
+  top: 18px;
+  width: calc(100% - 28px);
+  height: 112px;
+  object-fit: contain;
+  object-position: center;
+  filter: invert(1);
 }
 
 .card-shade {
@@ -384,10 +387,10 @@ h1 em {
   position: relative;
   margin-top: 4px;
   font-family: Unbounded, "Exo 2", sans-serif;
-  font-size: 20px;
-  line-height: 1.05;
+  font-size: 16px;
+  line-height: 1.15;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .card-title {
@@ -404,8 +407,8 @@ h1 em {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 208px;
-  height: 276px;
+  width: 292px;
+  height: 232px;
   transform: translate(-50%, -50%);
   border: 2px solid var(--accent);
   box-shadow: 0 0 24px var(--accent-soft), inset 0 0 18px rgba(255, 196, 107, 0.12);
@@ -428,6 +431,81 @@ h1 em {
 #selector::after { bottom: -18px; }
 
 #result { text-align: center; }
+
+#result-pair {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 28px;
+}
+
+.result-gun {
+  width: 460px;
+  min-height: 360px;
+  padding: 18px 18px 22px;
+  background: rgba(16, 20, 28, 0.94);
+  border-top: 6px solid var(--c, var(--accent));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gun-plate {
+  width: 100%;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.08), transparent 72%);
+}
+
+.gun-art {
+  width: 92%;
+  height: 140px;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+.result-gun .result-kicker { margin-top: 8px; }
+
+.gun-name {
+  margin-top: 8px;
+  font-family: Unbounded, "Exo 2", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.result-gun .result-class {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-class img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+.pair-mark {
+  align-self: center;
+  font-family: Unbounded, "Exo 2", sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
 
 #result-hero {
   display: flex;
@@ -709,6 +787,20 @@ summary { cursor: pointer; font-weight: 800; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+.class-toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.checks.dim { opacity: 0.38; }
 
 .checks {
   display: grid;

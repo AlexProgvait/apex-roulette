@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apex Roulette — баллы канала</title>
+  <title>Apex Roulette — оружие</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <div id="stage" class="hidden">
@@ -29,11 +29,11 @@
           </header>
 
           <div id="steps">
-            <span id="step-class" class="on">Класс</span>
+            <span id="step-first" class="on">Первая</span>
             <b></b>
-            <span id="step-legend">Легенда</span>
+            <span id="step-second">Вторая</span>
             <b></b>
-            <span id="step-result">Итог</span>
+            <span id="step-result">Пара</span>
           </div>
 
           <div id="queue-badge"></div>
@@ -47,7 +47,7 @@
               </div>
             </section>
 
-            <section id="legend-phase" class="phase">
+            <section id="weapon-phase" class="phase">
               <div id="class-badge"></div>
               <div id="legend-stage">
                 <div id="legend-window">
@@ -59,15 +59,7 @@
 
             <section id="result" class="phase">
               <div id="burst"></div>
-              <div id="result-hero">
-                <img id="result-art" alt="">
-                <div id="result-copy">
-                  <div id="result-kicker">Играем за</div>
-                  <div id="result-name"></div>
-                  <div id="result-flavor"></div>
-                  <div id="result-class"></div>
-                </div>
-              </div>
+              <div id="result-pair"></div>
               <div id="result-foot">
                 <img id="avatar" alt="" hidden>
                 <span id="result-by"></span>
@@ -87,7 +79,7 @@
       <p class="obs-link">В OBS вставь только эту ссылку. На ней нет настроек, видна одна рулетка: <code id="obs-url"></code></p>
       <p class="obs-link">Эту страницу оставь в обычном браузере для токена и теста: <code id="panel-url"></code></p>
       <h2>Рулетка Apex</h2>
-      <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — донатом DonationAlerts.</p>
+      <p class="lead">Сначала класс, затем пушка этого класса. Так два раза, и на экране пара. Запуск — донатом DonationAlerts.</p>
 
       <label>Токен DonationAlerts
         <input id="daToken" type="password" autocomplete="off" spellcheck="false" placeholder="секретный токен или вся ссылка виджета">
@@ -135,7 +127,7 @@
 
       <details>
         <summary>Кто участвует в рулетке</summary>
-        <p class="hint">Сними галочку, чтобы убрать легенду. Класс без легенд не выпадает. Шанс класса одинаковый, внутри класса шанс легенды одинаковый.</p>
+        <p class="hint">Галочка у класса выключает весь класс. Галочка у пушки убирает только её. Класс без пушек не выпадает. Шанс классов равный, внутри класса шанс пушек равный.</p>
         <div id="legend-toggles"></div>
       </details>
 
@@ -144,9 +136,9 @@
         <ol class="help">
           <li>В DonationAlerts открой <a href="https://www.donationalerts.com/dashboard/general#token_value" target="_blank" rel="noopener">Основные настройки</a> и скопируй секретный токен. Либо в «Оповещениях» скопируй ссылку для OBS: в ней есть <b>token=</b>. Приложение Twitch и двухфакторка для этого не нужны.</li>
           <li>Вставь токен или всю ссылку, оставь минимум 50 и нажми «Сохранить и подключить». Донат от этой суммы в валюте аккаунта DonationAlerts запускает рулетку. Имя донатера видно на экране.</li>
-          <li>В OBS удали старый адрес и вставь ссылку «для OBS» выше. Ширина 1920, высота 1080, «Управлять аудио через OBS». На этой ссылке панель настроек не показывается.</li>
-          <li>Токен, введённый в браузере, в OBS сам не попадает. В OBS: правый клик по источнику → «Взаимодействовать» → <b>F2</b>, вставь тот же токен, «Сохранить и подключить», «Скрыть».</li>
-          <li>«Тест в этом окне» крутит рулетку в браузере. «Тест в OBS» крутит её на трансляции. Клавиша <b>T</b> тоже запускает спин в том окне, где она нажата.</li>
+          <li>Если источник OBS уже открывает эту страницу, нажми у него «Обновить кэш страницы». Новый адрес не нужен. Ширина 1920, высота 1080, «Управлять аудио через OBS». На ссылке для OBS настроек нет.</li>
+          <li>Токен хранится только в этом браузере и не попадает в адрес. Оставь эту вкладку открытой: донат уйдёт в OBS с тем же room. Если токен уже был сохранён в источнике OBS, источник тоже слушает DonationAlerts.</li>
+          <li>«Тест в этом окне» крутит рулетку в браузере. «Тест в OBS» крутит её на трансляции, если в обеих ссылках один и тот же room. Если источник уже открыт с <b>?room=</b>, панель — тот же адрес и <b>&amp;panel=1</b>. Клавиша <b>T</b> запускает спин в том окне, где она нажата.</li>
         </ol>
       </details>
 
@@ -164,6 +156,6 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/socket.io-client@2.4.0/dist/socket.io.js"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
