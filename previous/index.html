@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Roulette — баллы канала</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="stage" class="hidden">
+    <div id="align">
+      <div id="vignette"></div>
+      <div id="panel-shell">
+        <div id="panel" data-phase="class">
+          <div class="grid"></div>
+          <i class="frame tl"></i>
+          <i class="frame tr"></i>
+          <i class="frame bl"></i>
+          <i class="frame br"></i>
+          <div id="flash"></div>
+
+          <header id="top">
+            <h1>РУЛЕТКА <em>APEX</em></h1>
+            <p id="phase-label">Определяем класс</p>
+            <p id="meta"></p>
+          </header>
+
+          <div id="steps">
+            <span id="step-class" class="on">Класс</span>
+            <b></b>
+            <span id="step-legend">Легенда</span>
+            <b></b>
+            <span id="step-result">Итог</span>
+          </div>
+
+          <div id="queue-badge"></div>
+
+          <div id="view">
+            <section id="class-phase" class="phase">
+              <div id="wheel-wrap">
+                <div id="pointer"></div>
+                <svg id="wheel" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"></svg>
+                <div id="hub"><img id="hub-icon" alt="" hidden><span id="hub-label">Класс</span></div>
+              </div>
+            </section>
+
+            <section id="legend-phase" class="phase">
+              <div id="class-badge"></div>
+              <div id="legend-stage">
+                <div id="legend-window">
+                  <div id="legend-track"></div>
+                </div>
+                <div id="selector"></div>
+              </div>
+            </section>
+
+            <section id="result" class="phase">
+              <div id="burst"></div>
+              <div id="result-hero">
+                <img id="result-art" alt="">
+                <div id="result-copy">
+                  <div id="result-kicker">Играем за</div>
+                  <div id="result-name"></div>
+                  <div id="result-flavor"></div>
+                  <div id="result-class"></div>
+                </div>
+              </div>
+              <div id="result-foot">
+                <img id="avatar" alt="" hidden>
+                <span id="result-by"></span>
+              </div>
+            </section>
+          </div>
+
+          <div id="bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="settings" class="hidden">
+    <div class="setup-card">
+      <div class="warn">Этот экран только для настройки. На трансляции его быть не должно — после подключения нажми «Скрыть».</div>
+      <p class="obs-link">В OBS вставь только эту ссылку. На ней нет настроек, видна одна рулетка: <code id="obs-url"></code></p>
+      <p class="obs-link">Эту страницу оставь в обычном браузере для токена и теста: <code id="panel-url"></code></p>
+      <h2>Рулетка Apex</h2>
+      <p class="lead">Сначала крутится класс, затем легенда этого класса. Запуск — донатом DonationAlerts.</p>
+
+      <label>Токен DonationAlerts
+        <input id="daToken" type="password" autocomplete="off" spellcheck="false" placeholder="секретный токен или вся ссылка виджета">
+      </label>
+      <label>Минимальная сумма, в валюте DonationAlerts
+        <input id="minAmount" type="number" min="1" step="1" value="50">
+      </label>
+      <button id="btnRescan" type="button">Искать сервер заново</button>
+
+      <details>
+        <summary>Баллы канала Twitch, если появятся</summary>
+        <label>Client ID
+          <input id="clientId" autocomplete="off" spellcheck="false" placeholder="из dev.twitch.tv">
+        </label>
+        <label>Redirect URL
+          <input id="redirectUri" autocomplete="off" spellcheck="false" value="http://localhost">
+        </label>
+        <a id="auth-link" href="#">Авторизовать Twitch в этом окне</a>
+        <label>Токен
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="access_token или весь адрес из строки браузера">
+        </label>
+        <label>Канал
+          <input id="channel" autocomplete="off" spellcheck="false" placeholder="пусто = канал, с которого выдан токен">
+        </label>
+        <label>Название награды
+          <input id="rewardTitle" autocomplete="off" spellcheck="false" placeholder="Apexa Roll">
+        </label>
+        <div class="row">
+          <label class="grow">Награда из списка
+            <select id="rewardSelect">
+              <option value="">Сначала загрузи награды</option>
+            </select>
+          </label>
+          <button id="btnRewards" type="button">Загрузить</button>
+        </div>
+      </details>
+      <div class="split">
+        <label>Громкость <span id="volume-val">40</span>%
+          <input id="volume" type="range" min="0" max="100" value="40">
+        </label>
+        <label>Итог на экране, сек
+          <input id="hold" type="number" min="4" max="20" value="7">
+        </label>
+      </div>
+
+      <details>
+        <summary>Кто участвует в рулетке</summary>
+        <p class="hint">Сними галочку, чтобы убрать легенду. Класс без легенд не выпадает. Шанс класса одинаковый, внутри класса шанс легенды одинаковый.</p>
+        <div id="legend-toggles"></div>
+      </details>
+
+      <details open>
+        <summary>Как подключить</summary>
+        <ol class="help">
+          <li>В DonationAlerts открой <a href="https://www.donationalerts.com/dashboard/general#token_value" target="_blank" rel="noopener">Основные настройки</a> и скопируй секретный токен. Либо в «Оповещениях» скопируй ссылку для OBS: в ней есть <b>token=</b>. Приложение Twitch и двухфакторка для этого не нужны.</li>
+          <li>Вставь токен или всю ссылку, оставь минимум 50 и нажми «Сохранить и подключить». Донат от этой суммы в валюте аккаунта DonationAlerts запускает рулетку. Имя донатера видно на экране.</li>
+          <li>В OBS удали старый адрес и вставь ссылку «для OBS» выше. Ширина 1920, высота 1080, «Управлять аудио через OBS». На этой ссылке панель настроек не показывается.</li>
+          <li>Токен, введённый в браузере, в OBS сам не попадает. В OBS: правый клик по источнику → «Взаимодействовать» → <b>F2</b>, вставь тот же токен, «Сохранить и подключить», «Скрыть».</li>
+          <li>«Тест в этом окне» крутит рулетку в браузере. «Тест в OBS» крутит её на трансляции. Клавиша <b>T</b> тоже запускает спин в том окне, где она нажата.</li>
+        </ol>
+      </details>
+
+      <p id="status" data-kind="info">Жду токен DonationAlerts.</p>
+      <div id="log"></div>
+
+      <div class="actions">
+        <button id="btnSave" type="button" class="primary">Сохранить и подключить</button>
+        <button id="btnTest" type="button">Тест в этом окне</button>
+        <button id="btnRemote" type="button">Тест в OBS</button>
+        <button id="btnHide" type="button">Скрыть</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@2.4.0/dist/socket.io.js"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
