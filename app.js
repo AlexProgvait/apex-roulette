@@ -107,6 +107,8 @@ const state = {
   broadcasterId: "",
   login: "",
   wedges: [],
+  runId: 0,
+  waiters: [],
   audio: null
 };
 
@@ -183,6 +185,10 @@ function listenForRemoteSpins() {
     if (data.event !== "message" || !data.message) return;
     let payload;
     try { payload = JSON.parse(data.message); } catch { return; }
+    if (payload.type === "stop") {
+      stopRoulette();
+      return;
+    }
     if (payload.type !== "spin") return;
     enqueue({
       user_name: payload.name || "Тест",
@@ -266,8 +272,40 @@ function availableRoster() {
   })).filter((cls) => cls.legends.length);
 }
 
+function cancelledError() {
+  const error = new Error("stopped");
+  error.name = "SpinCancelled";
+  return error;
+}
+
 function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolve, reject) => {
+    const runId = state.runId;
+    const waiter = {};
+    waiter.timer = setTimeout(() => {
+      state.waiters = state.waiters.filter((item) => item !== waiter);
+      if (state.runId !== runId) reject(cancelledError());
+      else resolve();
+    }, ms);
+    waiter.cancel = () => {
+      clearTimeout(waiter.timer);
+      reject(cancelledError());
+    };
+    state.waiters.push(waiter);
+  });
+}
+
+function stopRoulette() {
+  state.runId += 1;
+  state.queue = [];
+  updateQueueBadge();
+  const waiters = state.waiters.splice(0);
+  waiters.forEach((waiter) => waiter.cancel());
+  state.busy = false;
+  const stage = $("stage");
+  if (!stage) return;
+  stage.classList.remove("show", "out");
+  stage.classList.add("hidden");
 }
 
 function fit() {
@@ -502,11 +540,16 @@ function spinWheel(winnerId, roster) {
   setHub(roster[segmentAtTop(start, n)]);
   setRotor(start);
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
+    const runId = state.runId;
     const t0 = performance.now();
     let lastSeg = -1;
     let lastTick = 0;
     const frame = (now) => {
+      if (state.runId !== runId) {
+        reject(cancelledError());
+        return;
+      }
       const t = Math.min(1, (now - t0) / dur);
       const eased = 1 - Math.pow(1 - t, 3.4);
       const rot = start + (final - start) * eased;
@@ -594,12 +637,17 @@ function spinLegend(cls, winnerId) {
   $("selector").style.borderColor = cls.color;
   $("selector").style.boxShadow = `0 0 26px ${hexAlpha(cls.color, 0.45)}`;
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
+    const runId = state.runId;
     const t0 = performance.now();
     const dur = TIMING.legendSpin;
     let lastIndex = -1;
     let lastTick = 0;
     const frame = (now) => {
+      if (state.runId !== runId) {
+        reject(cancelledError());
+        return;
+      }
       const t = Math.min(1, (now - t0) / dur);
       const eased = 1 - Math.pow(1 - t, 3.6);
       const x = startX + (endX - startX) * eased;
@@ -682,6 +730,16 @@ function fillMeta(redeem) {
 }
 
 async function play(redeem) {
+  const runId = state.runId;
+  try {
+    await runPlay(redeem);
+  } catch (err) {
+    if (err?.name === "SpinCancelled" || state.runId !== runId) return;
+    throw err;
+  }
+}
+
+async function runPlay(redeem) {
   const roster = availableRoster();
   if (!roster.length) {
     log("Все легенды выключены в настройках");
@@ -746,17 +804,22 @@ async function pump() {
   if (state.busy || !state.queue.length) return;
   if (document.hidden) return;
   state.busy = true;
+  const runId = ++state.runId;
   const redeem = state.queue.shift();
   updateQueueBadge();
   try {
     await play(redeem);
   } catch (err) {
-    console.error(err);
-    log(err.message || "Сбой анимации");
-    $("stage").classList.add("hidden");
+    if (err?.name !== "SpinCancelled") {
+      console.error(err);
+      log(err.message || "Сбой анимации");
+      $("stage").classList.add("hidden");
+    }
   } finally {
-    state.busy = false;
-    if (state.queue.length) pump();
+    if (state.runId === runId) {
+      state.busy = false;
+      if (state.queue.length) pump();
+    }
   }
 }
 
@@ -874,9 +937,30 @@ function applyChrome() {
 }
 
 function openSettings() {
-  if (state.busy) return;
   state.settingsOpen = true;
   applyChrome();
+}
+
+async function stopFromSettings() {
+  stopRoulette();
+  const room = roomId();
+  if (!room) {
+    status("Рулетка остановлена.", "ok");
+    log("Рулетка остановлена");
+    return;
+  }
+  try {
+    const response = await fetch(`https://ntfy.sh/${topicFor(room)}`, {
+      method: "POST",
+      body: JSON.stringify({ type: "stop" })
+    });
+    if (!response.ok) throw new Error("Сервис теста не ответил");
+    status("Рулетка остановлена в этом окне и в OBS.", "ok");
+    log("Остановка отправлена в OBS");
+  } catch (err) {
+    status("В этом окне рулетка остановлена. До OBS команда не дошла.", "err");
+    log(err.message || "Сбой остановки");
+  }
 }
 
 function hideSettings() {
@@ -1336,6 +1420,7 @@ function bind() {
     ensureAudio().then(testSpin);
   });
   $("btnRemote").addEventListener("click", sendRemoteSpin);
+  $("btnStop").addEventListener("click", stopFromSettings);
   $("btnHide").addEventListener("click", hideSettings);
   $("btnRewards").addEventListener("click", async () => {
     const next = readForm();
